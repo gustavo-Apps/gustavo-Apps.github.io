@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gustavo Rossato Gomes | Analista de QA</title>
-<meta name="description" content="Analista de QA: testes manuais, API e automação E2E com Playwright e CI no GitHub Actions.">
+<meta name="description" content="Analista de QA: testes manuais, API e automação E2E com Playwright e CI no GitHub Actions. Projetos: Sabor Local (Next.js + Supabase) e Task Manager (Node.js + React).">
 <meta name="author" content="Gustavo Rossato Gomes">
 <meta name="theme-color" content="#0f1419">
 <link rel="canonical" href="https://gustavo-apps.github.io/">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gustavo Rossato Gomes","jobTitle":"Analista de QA","url":"https://gustavo-apps.github.io/","worksFor":{"@type":"Organization","name":"Appelsoft"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Unicruz"},"sameAs":["https://github.com/gustavo-Apps","https://www.linkedin.com/in/gustavo-r-gomes-40487a275"]}</script>
 <style>
-:root{--bg:#0f1419;--card:#171e26;--text:#e6edf3;--muted:#9aa7b4;--accent:#3fb68b;--on-accent:#0f1419;--line:#27313c}
-@media (prefers-color-scheme:light){:root{--bg:#f7f9fb;--card:#fff;--text:#15202b;--muted:#5b6b7a;--accent:#0a7552;--on-accent:#fff;--line:#e1e7ed}}
+:root{--bg:#0f1419;--card:#171e26;--card2:#1d2630;--text:#e6edf3;--muted:#9aa7b4;--accent:#3fb68b;--accent-soft:color-mix(in srgb,#3fb68b 14%,transparent);--on-accent:#0f1419;--line:#27313c;--warn:#e3b341}
+@media (prefers-color-scheme:light){:root{--bg:#f7f9fb;--card:#fff;--card2:#f1f5f8;--text:#15202b;--muted:#5b6b7a;--accent:#0a7552;--accent-soft:color-mix(in srgb,#0a7552 10%,transparent);--on-accent:#fff;--line:#e1e7ed;--warn:#8a5a00}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px;z-index:20;font-weight:600}
 .skip:focus{left:8px;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -33,49 +33,107 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
 html[data-lang="en"] [data-l="pt"],html[data-lang="pt"] [data-l="en"]{display:none}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86em;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{font-weight:700;color:var(--text)}
 .links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .links a{color:var(--muted);font-size:.92rem}.links a:hover{color:var(--text);text-decoration:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang button{background:none;border:0;color:var(--muted);padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
 html[data-lang="pt"] .lang [data-set="pt"],html[data-lang="en"] .lang [data-set="en"]{background:var(--accent);color:var(--on-accent)}
-main{max-width:900px;margin:0 auto;padding:0 20px 60px}
+main{max-width:1040px;margin:0 auto;padding:0 20px 60px}
 .hero{padding:72px 0 40px}
 .avatar{width:96px;height:96px;border-radius:50%;border:2px solid var(--accent);margin-bottom:20px;display:block;background:var(--card)}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 6px;line-height:1.15}
 .role{color:var(--accent);font-weight:600;font-size:1.1rem;margin:0 0 18px}
 .hero p{max-width:680px;color:var(--muted);font-size:1.05rem}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{padding:9px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:.95rem}
 .btn.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn:hover{text-decoration:none;opacity:.9}
-section{padding-top:48px}
+.btn.s{min-height:36px;padding:6px 14px;font-size:.88rem}
+section{padding-top:56px}
 h2{font-size:1.4rem;margin:0 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);margin:-6px 0 22px;max-width:720px}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 0;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem}
-h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.card h4{margin:0 0 8px;font-size:1.05rem}
 .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---- projetos ---- */
+.project{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:24px}
+.project.feat{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.project h3{font-size:1.45rem;margin:0;line-height:1.2}
+.tagline{color:var(--accent);font-weight:600;margin:4px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.pill.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.pitch{color:var(--muted);max-width:760px;margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 4px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.project h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.block+.block{margin-top:22px}
+.stack{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.92rem}
+.stack dt{color:var(--muted)}.stack dd{margin:0}
+.feat-list{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.feat-list li+li{margin-top:4px}
+.feat-list b{color:var(--text);font-weight:600}
+
+/* pipeline de CI */
+.pipe{display:grid;gap:10px}
+.lane{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lane-h{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:600;margin-bottom:8px}
+.lane-h small{color:var(--muted);font-weight:400}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;align-items:center}
+.steps li,.layers li{position:relative;font-size:.8rem;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin-left:22px}
+.steps li:first-child,.layers li:first-child{margin-left:0}
+.steps li+li::before,.layers li+li::before{content:"→";position:absolute;left:-17px;color:var(--muted)}
+.gate{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.gate b{white-space:nowrap;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:3px 10px;font-size:.8rem}
+
+/* tabela de testes */
+.tests{width:100%;border-collapse:collapse;font-size:.88rem}
+.tests th,.tests td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tests th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.tests td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.tests td:first-child{white-space:nowrap;font-weight:600}
+.note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.layers{display:flex;flex-wrap:wrap;gap:8px 0;align-items:center;margin:0;padding:0;list-style:none}
+.layers li{background:var(--card2)}
+.small-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+
 .tl{border-left:2px solid var(--line);padding-left:18px;margin:0}
 .tl b{display:block}.tl small{color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr;gap:22px}
+  .project{padding:20px 16px}
+  .bar,main{padding-left:16px;padding-right:16px}
+  .tests td:first-child{white-space:normal}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main"><span data-l="pt">Ir para o conteúdo</span><span data-l="en">Skip to content</span></a>
-<nav aria-label="Principal"><div class="bar">
+<nav aria-label="Menu"><div class="bar">
   <span class="logo">Gustavo R. Gomes</span>
   <div class="links">
     <a href="#about"><span data-l="pt">Sobre</span><span data-l="en">About</span></a>
-    <a href="#skills">Skills</a>
     <a href="#projects"><span data-l="pt">Projetos</span><span data-l="en">Projects</span></a>
-    <a href="#learning"><span data-l="pt">Aprendizados</span><span data-l="en">Learning</span></a>
+    <a href="#skills">Skills</a>
+    <a href="#experience"><span data-l="pt">Experiência</span><span data-l="en">Experience</span></a>
     <a href="#contact"><span data-l="pt">Contato</span><span data-l="en">Contact</span></a>
-    <div class="lang" role="group" aria-label="Language"><button data-set="pt">PT</button><button data-set="en">EN</button></div>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button data-set="pt">PT</button><button data-set="en">EN</button></div>
   </div>
 </div></nav>
 
@@ -87,7 +145,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
   <p data-l="pt">Valido regras de negócio em sistemas desktop e web, testo APIs e integrações e trabalho com automação E2E em Playwright. Gosto de entender o fluxo completo, do requisito ao endpoint, para reportar bugs com contexto real.</p>
   <p data-l="en">I validate business rules in desktop and web systems, test APIs and integrations, and work with E2E automation in Playwright. I like understanding the full flow, from requirement to endpoint, so I can report bugs with real context.</p>
   <div class="cta">
-    <a class="btn p" href="https://www.linkedin.com/in/gustavo-r-gomes-40487a275">LinkedIn</a>
+    <a class="btn p" href="#projects"><span data-l="pt">Ver projetos</span><span data-l="en">See projects</span></a>
+    <a class="btn" href="https://www.linkedin.com/in/gustavo-r-gomes-40487a275">LinkedIn</a>
     <a class="btn" href="https://github.com/gustavo-Apps">GitHub</a>
   </div>
 </header>
@@ -98,9 +157,185 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
   <p data-l="en">I’m a QA Analyst at <b>Appelsoft</b> since December 2024 and I’m studying <b>Computer Science at Unicruz</b> (expected completion: 2nd semester of 2027). Since the beginning of the year I’ve been working with Playwright and CI on GitHub, and for the past few months I’ve been implementing automation in an enterprise ERP web system. I use AI daily to analyze tickets and generate test cases, always reviewing the output, and I validate deliveries with AI-generated code, where human checking of business rules makes a difference.</p>
 </section>
 
+<section id="projects">
+  <h2><span data-l="pt">Projetos</span><span data-l="en">Projects</span></h2>
+  <p class="lead" data-l="pt">Projetos pessoais onde aplico o que faço no trabalho: regra de negócio clara, testes em várias camadas e CI que bloqueia o merge quando algo quebra.</p>
+  <p class="lead" data-l="en">Personal projects where I apply what I do at work: clear business rules, tests at several layers and CI that blocks the merge when something breaks.</p>
+
+  <!-- ===================== SABOR LOCAL ===================== -->
+  <article class="project feat" aria-labelledby="p-sabor">
+    <div class="phead">
+      <div>
+        <h3 id="p-sabor">Sabor Local</h3>
+        <p class="tagline"><span data-l="pt">Vitrine gastronômica para cidades pequenas</span><span data-l="en">A food showcase for small towns</span></p>
+      </div>
+      <div class="pills">
+        <span class="pill warn">Beta 0.9</span>
+        <a href="https://github.com/gustavo-Apps/Sabor-Local/actions/workflows/ci.yml"><img src="https://github.com/gustavo-Apps/Sabor-Local/actions/workflows/ci.yml/badge.svg" alt="Status do CI do Sabor Local" height="20" onerror="this.parentNode.remove()"></a>
+        <span class="pill">MIT</span>
+      </div>
+    </div>
+    <p class="pitch" data-l="pt">Em cidades sem iFood, descobrir onde comer depende do boca a boca. O Sabor Local reúne quem vende comida na cidade (cardápio, horário, bairro, "aberto agora") e leva o cliente direto ao WhatsApp do vendedor, sem comissão. A versão 2.x acrescenta pedido pelo site com carrinho, acompanhamento por link e avaliação verificada.</p>
+    <p class="pitch" data-l="en">In towns without delivery apps, finding food depends on word of mouth. Sabor Local brings together everyone who sells food in town (menu, hours, neighborhood, "open now") and sends the customer straight to the seller’s WhatsApp, with no commission. Version 2.x adds on-site ordering with a cart, tracking by link and verified reviews.</p>
+
+    <div class="stats">
+      <div class="stat"><b>739</b><span data-l="pt">testes unitários, todos passando</span><span data-l="en">unit tests, all passing</span></div>
+      <div class="stat"><b>4</b><span data-l="pt">suítes: unit, API, força bruta, HTTP</span><span data-l="en">suites: unit, API, brute force, HTTP</span></div>
+      <div class="stat"><b>28</b><span data-l="pt">migrations, RLS em todas as tabelas</span><span data-l="en">migrations, RLS on every table</span></div>
+      <div class="stat"><b>~8 min</b><span data-l="pt">CI completo por PR</span><span data-l="en">full CI per PR</span></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="block">
+          <h4>Stack</h4>
+          <dl class="stack">
+            <dt>Front + back</dt><dd>Next.js 16 (App Router), React 19, TypeScript</dd>
+            <dt>UI</dt><dd>Tailwind CSS 4</dd>
+            <dt><span data-l="pt">Dados</span><span data-l="en">Data</span></dt><dd>Supabase: Postgres, Auth, Storage, RLS, RPCs, pg_cron</dd>
+            <dt>Deploy</dt><dd>Vercel</dd>
+            <dt><span data-l="pt">Testes</span><span data-l="en">Tests</span></dt><dd><code>node --test</code> + supabase-js</dd>
+          </dl>
+        </div>
+        <div class="block">
+          <h4><span data-l="pt">Destaques</span><span data-l="en">Highlights</span></h4>
+          <ul class="feat-list" data-l="pt">
+            <li><b>Cliente sem cadastro:</b> busca sem acento por loja ou produto, filtros por ramo, bairro e "aberto agora"</li>
+            <li><b>Painel do vendedor:</b> menu, horários com dois períodos, "não abro hoje", QR code, métricas e plano destaque</li>
+            <li><b>Admin:</b> aprovação de vendedores, moderação, múltiplas cidades e histórico de alterações</li>
+            <li><b>Segurança e LGPD:</b> limites contra força bruta, CSP, <code>security.txt</code>, Termos, Política e limpeza automática de dados por prazo</li>
+          </ul>
+          <ul class="feat-list" data-l="en">
+            <li><b>No sign-up for customers:</b> accent-insensitive search by store or product, filters by category, neighborhood and "open now"</li>
+            <li><b>Seller dashboard:</b> menu, two shifts per day, "closed today", QR code, metrics and featured plan</li>
+            <li><b>Admin:</b> seller approval, moderation, multiple cities and change history</li>
+            <li><b>Security and LGPD:</b> brute-force limits, CSP, <code>security.txt</code>, Terms, Privacy Policy and automatic data cleanup by retention period</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="block">
+          <h4><span data-l="pt">CI/CD no GitHub Actions</span><span data-l="en">CI/CD on GitHub Actions</span></h4>
+          <div class="pipe">
+            <div class="lane">
+              <div class="lane-h"><span data-l="pt">Qualidade</span><span data-l="en">Quality</span><small>~2 min</small></div>
+              <ol class="steps"><li>npm ci</li><li>ESLint</li><li>tsc</li><li><span data-l="pt">unitários</span><span data-l="en">unit</span></li><li>build</li></ol>
+            </div>
+            <div class="lane">
+              <div class="lane-h"><span data-l="pt">Integração</span><span data-l="en">Integration</span><small>~6 min</small></div>
+              <ol class="steps"><li><span data-l="pt">Supabase local do zero</span><span data-l="en">fresh local Supabase</span></li><li>API / RLS</li><li><span data-l="pt">força bruta</span><span data-l="en">brute force</span></li><li>next start</li><li><span data-l="pt">rotas HTTP</span><span data-l="en">HTTP routes</span></li></ol>
+            </div>
+            <div class="gate"><b>CI OK</b><span data-l="pt">único check exigido na proteção da <code>main</code></span><span data-l="en">the only required check on <code>main</code></span></div>
+          </div>
+          <p class="note" data-l="pt">Os dois jobs rodam em paralelo em todo PR; um push novo cancela a execução anterior. Dependabot abre PRs de npm toda semana e de Actions todo mês.</p>
+          <p class="note" data-l="en">Both jobs run in parallel on every PR; a new push cancels the previous run. Dependabot opens npm PRs weekly and Actions PRs monthly.</p>
+        </div>
+        <div class="block">
+          <h4><span data-l="pt">Estratégia de testes</span><span data-l="en">Test strategy</span></h4>
+          <table class="tests">
+            <thead><tr><th><span data-l="pt">Suíte</span><span data-l="en">Suite</span></th><th><span data-l="pt">Tamanho</span><span data-l="en">Size</span></th><th><span data-l="pt">O que garante</span><span data-l="en">What it covers</span></th></tr></thead>
+            <tbody>
+              <tr><td>unit</td><td><span data-l="pt">739 testes</span><span data-l="en">739 tests</span></td><td><span data-l="pt">validações, máscaras, horários, CSP e entradas hostis</span><span data-l="en">validation, input masks, opening hours, CSP and hostile input</span></td></tr>
+              <tr><td>API</td><td><span data-l="pt">25 arquivos</span><span data-l="en">25 files</span></td><td><span data-l="pt">RLS, Storage, RPCs e quem pode ler ou alterar o quê</span><span data-l="en">RLS, Storage, RPCs and who can read or change what</span></td></tr>
+              <tr><td><span data-l="pt">força bruta</span><span data-l="en">brute force</span></td><td><span data-l="pt">4 arquivos</span><span data-l="en">4 files</span></td><td><span data-l="pt">bloqueio de login, inundação, fuzz e palpite de código</span><span data-l="en">login lockout, flooding, fuzzing and code guessing</span></td></tr>
+              <tr><td>HTTP</td><td><span data-l="pt">1 arquivo</span><span data-l="en">1 file</span></td><td><span data-l="pt">rotas, redirecionamentos, cabeçalhos, sem script ou cookie de terceiros</span><span data-l="en">routes, redirects, headers, no third-party scripts or cookies</span></td></tr>
+            </tbody>
+          </table>
+          <p class="note" data-l="pt">Uma trava em <code>helpers.mjs</code> impede que as suítes de API e força bruta rodem fora do Supabase local.</p>
+          <p class="note" data-l="en">A guard in <code>helpers.mjs</code> stops the API and brute-force suites from running against anything but local Supabase.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="plinks">
+      <a class="btn p s" href="https://github.com/gustavo-Apps/Sabor-Local"><span data-l="pt">Repositório</span><span data-l="en">Repository</span></a>
+      <a class="btn s" href="https://github.com/gustavo-Apps/Sabor-Local/blob/main/docs/testes.md"><span data-l="pt">Como testo</span><span data-l="en">Testing docs</span></a>
+      <a class="btn s" href="https://github.com/gustavo-Apps/Sabor-Local/blob/main/docs/seguranca.md"><span data-l="pt">Revisão de segurança</span><span data-l="en">Security review</span></a>
+      <a class="btn s" href="https://github.com/gustavo-Apps/Sabor-Local/blob/main/docs/roadmap.md">Roadmap</a>
+    </div>
+  </article>
+
+  <!-- ===================== TASK MANAGER ===================== -->
+  <article class="project" aria-labelledby="p-tm">
+    <div class="phead">
+      <div>
+        <h3 id="p-tm">Task Manager <small style="font-weight:400;color:var(--muted);font-size:.9rem">(Weekly Reports)</small></h3>
+        <p class="tagline"><span data-l="pt">Registro de atividades semanais para equipes de QA e dev</span><span data-l="en">Weekly activity log for QA and dev teams</span></p>
+      </div>
+      <div class="pills">
+        <a href="https://github.com/gustavo-Apps/task-manager/actions/workflows/ci.yml"><img src="https://github.com/gustavo-Apps/task-manager/actions/workflows/ci.yml/badge.svg" alt="Status do CI do Task Manager" height="20"></a>
+        <span class="pill">MIT</span>
+      </div>
+    </div>
+    <p class="pitch" data-l="pt">Cada pessoa registra as tarefas da semana e, no fim, gera um relatório em Markdown ou PDF com layout por cargo (há um perfil próprio para Analista de Testes). Busca no Azure DevOps o título do work item pelo número do ticket e dispara webhooks quando o relatório é gerado ou fechado.</p>
+    <p class="pitch" data-l="en">Each person logs their tasks during the week and, at the end, generates a Markdown or PDF report with a layout per role (there is a dedicated Test Analyst profile). It looks up the work item title in Azure DevOps by ticket number and fires webhooks when a report is generated or closed.</p>
+
+    <div class="cols">
+      <div>
+        <div class="block">
+          <h4>Stack</h4>
+          <dl class="stack">
+            <dt>Backend</dt><dd>Node.js, Express, Sequelize, Joi, node-cron</dd>
+            <dt><span data-l="pt">Banco</span><span data-l="en">Database</span></dt><dd>MySQL / MariaDB</dd>
+            <dt>Frontend</dt><dd>React 19, Vite, Tailwind CSS 4</dd>
+            <dt>Auth</dt><dd>JWT</dd>
+            <dt>PDF</dt><dd><span data-l="pt">jsPDF + html2canvas (carregados sob demanda)</span><span data-l="en">jsPDF + html2canvas (lazy-loaded)</span></dd>
+            <dt>Deploy</dt><dd><span data-l="pt">Railway (healthcheck em <code>/health</code>) ou PM2</span><span data-l="en">Railway (healthcheck on <code>/health</code>) or PM2</span></dd>
+          </dl>
+        </div>
+        <div class="block">
+          <h4><span data-l="pt">Arquitetura</span><span data-l="en">Architecture</span></h4>
+          <ol class="layers"><li>Routes</li><li>Controllers</li><li>Services</li><li>Models</li></ol>
+          <p class="note" data-l="pt">Validação de entrada com DTOs em Joi e tratamento de erros centralizado num middleware.</p>
+          <p class="note" data-l="en">Input validation with Joi DTOs and error handling centralized in one middleware.</p>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4><span data-l="pt">CI no GitHub Actions</span><span data-l="en">CI on GitHub Actions</span></h4>
+          <div class="pipe">
+            <div class="lane">
+              <div class="lane-h"><span data-l="pt">Testes do backend</span><span data-l="en">Backend tests</span><small>push / PR</small></div>
+              <ol class="steps"><li>MySQL 8 <span data-l="pt">(service container)</span><span data-l="en">(service container)</span></li><li>npm ci</li><li><span data-l="pt">sync do schema</span><span data-l="en">schema sync</span></li><li>seed</li><li>Jest + Supertest</li></ol>
+            </div>
+          </div>
+          <p class="note" data-l="pt">Os testes rodam contra um MySQL de verdade, criado do zero a cada execução, e não contra mocks.</p>
+          <p class="note" data-l="en">Tests run against a real MySQL created from scratch on every run, not against mocks.</p>
+        </div>
+        <div class="block">
+          <h4><span data-l="pt">Funcionalidades</span><span data-l="en">Features</span></h4>
+          <ul class="feat-list" data-l="pt"><li>Autenticação JWT e painel administrativo</li><li>Integração com Azure DevOps e webhooks por usuário</li><li>Relatórios em PDF e Markdown, com preferências individuais</li></ul>
+          <ul class="feat-list" data-l="en"><li>JWT authentication and admin panel</li><li>Azure DevOps integration and per-user webhooks</li><li>PDF and Markdown reports, with individual preferences</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="plinks">
+      <a class="btn p s" href="https://github.com/gustavo-Apps/task-manager"><span data-l="pt">Repositório</span><span data-l="en">Repository</span></a>
+      <a class="btn s" href="https://github.com/gustavo-Apps/task-manager/blob/master/ARCHITECTURE.md"><span data-l="pt">Arquitetura</span><span data-l="en">Architecture</span></a>
+      <a class="btn s" href="https://github.com/gustavo-Apps/task-manager/blob/master/ROADMAP.md">Roadmap</a>
+    </div>
+  </article>
+
+  <div class="small-grid">
+    <article class="card">
+      <h3 style="font-size:1.05rem;margin:0 0 8px"><span data-l="pt">Estudos em C#</span><span data-l="en">C# studies</span></h3>
+      <p data-l="pt">Repositórios de estudo de cursos da Alura.</p>
+      <p data-l="en">Study repositories from Alura courses.</p>
+      <ul><li><a href="https://github.com/gustavo-Apps/ScreenSound-Project-Alura">ScreenSound</a></li><li><a href="https://github.com/gustavo-Apps/JornadaMilhas-API-rec">Jornada Milhas API</a></li><li><a href="https://github.com/gustavo-Apps/DumpsManager">DumpsManager</a></li></ul>
+    </article>
+    <article class="card">
+      <h3 style="font-size:1.05rem;margin:0 0 8px"><span data-l="pt">Como valido software</span><span data-l="en">How I validate software</span></h3>
+      <ul data-l="pt"><li>Parto do requisito e sigo o fluxo até o endpoint</li><li>Procuro pelo menos um efeito colateral em cada correção</li><li>Uso IA para gerar casos de teste, sempre revisando o resultado</li></ul>
+      <ul data-l="en"><li>I start from the requirement and follow the flow down to the endpoint</li><li>I look for at least one side effect in every fix</li><li>I use AI to draft test cases, always reviewing the output</li></ul>
+    </article>
+  </div>
+</section>
+
 <section id="skills">
   <h2>Skills</h2>
-  <h3><span data-l="pt">QA e Testes</span><span data-l="en">QA & Testing</span></h3>
+  <h3 class="kicker"><span data-l="pt">QA e Testes</span><span data-l="en">QA & Testing</span></h3>
   <div class="chips">
     <span data-l="pt">Testes manuais funcionais</span><span data-l="en">Functional manual testing</span>
     <span data-l="pt">Testes de API</span><span data-l="en">API testing</span>
@@ -112,54 +347,23 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
     <span data-l="pt">Registro e rastreamento de bugs</span><span data-l="en">Bug reporting and tracking</span>
     <span data-l="pt">Validação de código gerado por IA</span><span data-l="en">AI-generated code validation</span>
   </div>
-  <h3><span data-l="pt">Ferramentas</span><span data-l="en">Tools</span></h3>
-  <div class="chips"><span>Playwright</span><span>GitHub Actions (CI)</span><span>Postman</span><span>Insomnia</span><span>Azure DevOps</span><span>SQL / MySQL</span></div>
-  <h3><span data-l="pt">Desenvolvimento (projetos pessoais)</span><span data-l="en">Development (personal projects)</span></h3>
-  <div class="chips"><span>Node.js</span><span>Express</span><span>React</span><span>Vite</span><span>Tailwind</span><span>C#</span></div>
+  <h3 class="kicker"><span data-l="pt">Ferramentas</span><span data-l="en">Tools</span></h3>
+  <div class="chips"><span>Playwright</span><span>GitHub Actions (CI)</span><span>Postman</span><span>Insomnia</span><span>Azure DevOps</span><span>SQL / MySQL</span><span>Jest + Supertest</span><span>node:test</span></div>
+  <h3 class="kicker"><span data-l="pt">Desenvolvimento (projetos pessoais)</span><span data-l="en">Development (personal projects)</span></h3>
+  <div class="chips"><span>TypeScript</span><span>Next.js</span><span>Supabase / Postgres</span><span>Node.js</span><span>Express</span><span>React</span><span>Vite</span><span>Tailwind</span><span>C#</span></div>
 </section>
 
-<section id="projects">
-  <h2><span data-l="pt">Projetos</span><span data-l="en">Projects</span></h2>
-  <div class="grid">
-    <article class="card">
-      <h4><a href="https://github.com/gustavo-Apps/task-manager">Task Manager</a></h4>
-      <p><a href="https://github.com/gustavo-Apps/task-manager/actions/workflows/ci.yml"><img src="https://github.com/gustavo-Apps/task-manager/actions/workflows/ci.yml/badge.svg" alt="Status do CI do Task Manager no GitHub Actions" height="20"></a></p>
-      <p data-l="pt">Sistema full-stack de registro de atividades semanais.</p>
-      <p data-l="en">Full-stack weekly activity logging system.</p>
-      <ul data-l="pt"><li>Node.js/Express, Sequelize/MySQL, React, Vite e Tailwind</li><li>Autenticação JWT e painel administrativo</li><li>Integração com Azure DevOps</li><li>Relatórios em PDF e Markdown, com perfil para Analista de Testes</li><li>Testes E2E com Playwright e CI no GitHub Actions</li></ul>
-      <ul data-l="en"><li>Node.js/Express, Sequelize/MySQL, React, Vite and Tailwind</li><li>JWT authentication and admin panel</li><li>Azure DevOps integration</li><li>PDF and Markdown reports, with a Test Analyst profile</li><li>E2E tests with Playwright and CI on GitHub Actions</li></ul>
-    </article>
-    <article class="card">
-      <h4>Sabor Local</h4>
-      <p data-l="pt">Plataforma de pedidos online no estilo iFood para pequenas empresas, criada para praticar tecnologia e testes.</p>
-      <p data-l="en">An iFood-style online ordering platform for small businesses, built to practice technology and testing.</p>
-      <ul data-l="pt"><li>Testes automatizados E2E com Playwright</li></ul>
-      <ul data-l="en"><li>Automated E2E tests with Playwright</li></ul>
-      <p data-l="pt"><small>Repositório privado por enquanto; uma versão pública pode vir depois.</small></p>
-      <p data-l="en"><small>Private repository for now; a public version may come later.</small></p>
-    </article>
-    <article class="card">
-      <h4><span data-l="pt">Estudos em C#</span><span data-l="en">C# studies</span></h4>
-      <p data-l="pt">Repositórios de estudo de cursos da Alura.</p>
-      <p data-l="en">Study repositories from Alura courses.</p>
-      <ul><li><a href="https://github.com/gustavo-Apps/ScreenSound-Project-Alura">ScreenSound</a></li><li><a href="https://github.com/gustavo-Apps/JornadaMilhas-API-rec">Jornada Milhas API</a></li><li><a href="https://github.com/gustavo-Apps/DumpsManager">DumpsManager</a></li></ul>
-    </article>
-  </div>
-</section>
-
-<section id="learning">
-  <h2><span data-l="pt">Aprendendo agora</span><span data-l="en">Currently learning</span></h2>
-  <div class="card">
-    <ul data-l="pt"><li>Automação de testes de API e UI integrada ao pipeline de CI</li><li>Boas práticas de estrutura de testes automatizados (organização, reuso e manutenção)</li><li>Uso responsável de IA na validação de software</li></ul>
-    <ul data-l="en"><li>API and UI test automation integrated into the CI pipeline</li><li>Best practices for structuring automated tests (organization, reuse and maintenance)</li><li>Responsible use of AI in software validation</li></ul>
-  </div>
-  <h2 style="margin-top:36px"><span data-l="pt">Experiência e formação</span><span data-l="en">Experience and education</span></h2>
+<section id="experience">
+  <h2><span data-l="pt">Experiência e formação</span><span data-l="en">Experience and education</span></h2>
   <div class="tl">
     <p><b>Appelsoft</b><span data-l="pt">Analista de QA</span><span data-l="en">QA Analyst</span> <small>· <span data-l="pt">12/2024 até hoje</span><span data-l="en">12/2024 to present</span></small></p>
     <ul data-l="pt"><li>Valido de 1 a 4 sistemas desktop e web por semana, incluindo integrações e dashboards</li><li>Busco ao menos um impacto colateral ou regressão em cada correção ou nova funcionalidade</li><li>Testo APIs com Postman (status codes, payloads e consistência entre serviços)</li><li>Registro evidências e mapeio cenários críticos por release</li></ul>
     <ul data-l="en"><li>I validate 1 to 4 desktop and web systems per week, including integrations and dashboards</li><li>I look for at least one side effect or regression in every fix or new feature</li><li>I test APIs with Postman (status codes, payloads and consistency across services)</li><li>I record evidence and map critical scenarios per release</li></ul>
     <p><b>Unicruz</b><span data-l="pt">Bacharelado em Ciência da Computação</span><span data-l="en">B.Sc. in Computer Science</span> <small>· <span data-l="pt">previsão 2º sem. 2027</span><span data-l="en">expected 2nd sem. 2027</span></small></p>
   </div>
+  <h3 class="kicker" style="margin-top:28px"><span data-l="pt">Aprendendo agora</span><span data-l="en">Currently learning</span></h3>
+  <ul style="color:var(--muted)" data-l="pt"><li>Automação de testes de API e UI integrada ao pipeline de CI</li><li>Boas práticas de estrutura de testes automatizados (organização, reuso e manutenção)</li><li>Uso responsável de IA na validação de software</li></ul>
+  <ul style="color:var(--muted)" data-l="en"><li>API and UI test automation integrated into the CI pipeline</li><li>Best practices for structuring automated tests (organization, reuse and maintenance)</li><li>Responsible use of AI in software validation</li></ul>
 </section>
 
 <section id="contact">
@@ -168,7 +372,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;b
   <p data-l="en">Open to conversations about QA, test automation and opportunities in the field.</p>
   <div class="cta">
     <a class="btn p" href="https://www.linkedin.com/in/gustavo-r-gomes-40487a275">LinkedIn</a>
-    <a class="btn" href="mailto:mrrossato02@email.com">E-mail</a>
+    <a class="btn" href="mailto:mrrossato02@gmail.com">E-mail</a>
     <a class="btn" href="https://github.com/gustavo-Apps">GitHub</a>
   </div>
 </section>
